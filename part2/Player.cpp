@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "PlayerStrategies.h"
 
 #include <algorithm>
 #include <iostream>
@@ -10,7 +11,10 @@ Player::Player()
 	: name(new std::string("Unnamed player")),
 	  territoriesOfPlayer(new std::vector<Territory*>()),
 	  hand(new Hand()),
-	  ordersOfPlayer(new OrdersList()) {}
+	  ordersOfPlayer(new OrdersList())
+	  {
+	   ps =  nullptr;
+	  }
 
 // constructor: a player with the given name, no territories, an empty hand and
 // an empty list of orders
@@ -18,7 +22,20 @@ Player::Player(std::string n)
 	: name(new std::string(n)),
 	  territoriesOfPlayer(new std::vector<Territory*>()),
 	  hand(new Hand()),
-	  ordersOfPlayer(new OrdersList()) {}
+	  ordersOfPlayer(new OrdersList())
+	{
+	  ps =  nullptr;
+	}
+
+// new parameterized constructor with the player strategy
+Player::Player(std::string n, PlayerStrategy* psInput)
+	: name(new std::string(n)),
+	  territoriesOfPlayer(new std::vector<Territory*>()),
+	  hand(new Hand()),
+	  ordersOfPlayer(new OrdersList())
+	{
+	 ps = psInput;
+	}
 
 // copy constructor: deep-copies the name, the hand and the orders (Hand and
 // OrdersList copy their cards and orders). The territory pointers are copied
@@ -27,7 +44,10 @@ Player::Player(const Player& p)
 	: name(new std::string(*p.name)),
 	  territoriesOfPlayer(new std::vector<Territory*>(*p.territoriesOfPlayer)),
 	  hand(new Hand(*p.hand)),
-	  ordersOfPlayer(new OrdersList(*p.ordersOfPlayer)) {}
+	  ordersOfPlayer(new OrdersList(*p.ordersOfPlayer))
+	{
+	ps = p.ps;
+	}
 
 // destructor: deletes what the player owns (name, territory list, hand and
 // orders). The territories themselves belong to the Map and are not deleted.
@@ -37,6 +57,8 @@ Player::~Player() {
 	delete territoriesOfPlayer;
 	delete hand;
 	delete ordersOfPlayer;
+
+	ps = nullptr;
 
 	name = nullptr;
 	territoriesOfPlayer = nullptr;
@@ -92,7 +114,7 @@ OrdersList* Player::getOrders() const {
 	return ordersOfPlayer;
 }
 
-// this method returns a list of territories that need defence. If a given
+// this method returns a list of territories that need defense. If a given
 // player territory has less than 3 armies then it is added to the list or if it borders an enemy
 std::vector<Territory*> Player::toDefend() {
 
@@ -115,7 +137,7 @@ std::vector<Territory*> Player::toDefend() {
 	return territoriesToDefend;
 }
 
-// return territories based on adjacency. Territories returned belong to the same player
+// return territories based on adjacency related to the passed name of the territory. Territories returned belong to the same player
 std::vector<Territory*> Player::toDefend(std::string nameOrigin) {
 
 	std::vector<Territory*> territoriesToDefend;
@@ -169,6 +191,8 @@ std::vector<Territory*> Player::toAttack() {
 	return enemyTerritoriesToAttack;
 }
 
+// this attack is based on adjacency. Only show those territories that are next to
+// selected territory that belong to the enemy
 std::vector<Territory*> Player::toAttack(std::string nameOrigin){
 
 	std::vector<Territory*> enemyTerritoriesToAttack;
@@ -440,4 +464,13 @@ bool Player::spendCard(CardType type, Deck* deck) {
         }
     }
     return false;
+}
+
+
+PlayerStrategy* Player::getStrategy(){
+	return ps;
+}
+
+void Player::setStrategy(PlayerStrategy* newStrat){
+	this->ps = newStrat;
 }

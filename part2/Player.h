@@ -9,8 +9,10 @@
 #include "Cards.h"
 #include "Orders.h"
 #include "GameEngine.h"
+#include "PlayerStrategies.h"
 
 class GameEngine;
+class PlayerStrategy;
 // A player of the game. A player owns a collection of territories (from Map.h),
 // a hand of cards (Hand, from Cards.h) and a list of orders (OrdersList, from
 // Orders.h). Every data member is a pointer. The player owns (and deletes) its
@@ -22,6 +24,7 @@ class Player {
 	public:
 		Player();
 		Player(std::string name);
+		Player(std::string name, PlayerStrategy* psInput);
 		Player(const Player &p);
 		~Player();
 		Player &operator=(const Player& p);
@@ -32,6 +35,11 @@ class Player {
 		std::vector<Territory*> getTerritories() const;
 		Hand* getHand() const;
 		OrdersList* getOrders() const;
+		PlayerStrategy* getStrategy();
+
+
+		// setter
+		void setStrategy(PlayerStrategy* newStrat);
 
 		// needed methods
 		std::vector<Territory*> toDefend();
@@ -66,8 +74,7 @@ class Player {
 		std::vector<Territory*>* territoriesOfPlayer;
 		Hand* hand;
 		OrdersList* ordersOfPlayer;
-
-
+		PlayerStrategy* ps;
 };
 
 #endif // PLAYER_H
