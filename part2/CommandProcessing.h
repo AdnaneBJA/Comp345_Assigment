@@ -1,5 +1,7 @@
 // Assignment 2, Part 1: command processor and file command processor adapter.
 // Part 5: Command and CommandProcessor are subjects of the game log observer.
+// Assignment 3, Part 2: processing and validation of the tournament command
+//   tournament -M <listofmapfiles> -P <listofplayerstrategies> -G <numberofgames> -D <maxnumberofturns>
 
 #ifndef COMMANDPROCESSING_H
 #define COMMANDPROCESSING_H
@@ -38,6 +40,8 @@ private:
 // The command processor owns its commands and deletes them.
 // Saving a command notifies the observers so the command is logged, and every
 // new command is given the processor's observers so its effect is logged too.
+// When a tournament command is validated, its parameters are kept in the
+// processor so the game engine can read them to run the tournament.
 class CommandProcessor : public Subject, public ILoggable {
 public:
     CommandProcessor();
@@ -53,12 +57,27 @@ public:
     // Log line: the last command that was saved
     std::string stringToLog();
 
+    // Parameters of the last valid tournament command (empty lists and 0 if none)
+    bool hasTournament() const;
+    std::vector<std::string> getTournamentMaps() const;
+    std::vector<std::string> getTournamentStrategies() const;
+    int getTournamentGames() const;
+    int getTournamentMaxTurns() const;
+
 protected:
     virtual std::string readCommand();
     void saveCommand(std::string text);
 
 private:
+    // Checks the syntax and the ranges of a tournament command and, if it is
+    // valid, saves its parameters. Saves the reason as the effect if not.
+    bool validateTournament(Command* command);
+
     std::vector<Command*>* commands;
+    std::vector<std::string>* tournamentMaps;
+    std::vector<std::string>* tournamentStrategies;
+    int* tournamentGames;
+    int* tournamentMaxTurns;
 };
 
 // Reads a text file line by line (the adaptee of the Adapter pattern).
