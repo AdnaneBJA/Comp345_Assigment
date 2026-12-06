@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <filesystem>
 
 using namespace std;
 
@@ -103,9 +104,143 @@ void testPlayerStrategies() {
     showPlayers(engine);
 }
 
+// Name of the strategy a player uses right now
+string strategyName(Player* p) {
+    PlayerStrategy* s = p->getStrategy();
+    if (dynamic_cast<HumanPlayerStrategy*>(s) != NULL) {
+        return "Human";
+    }
+    if (dynamic_cast<AggressivePlayerStrategy*>(s) != NULL) {
+        return "Aggressive";
+    }
+    if (dynamic_cast<BenevolentPlayerStrategy*>(s) != NULL) {
+        return "Benevolent";
+    }
+    if (dynamic_cast<NeutralPlayerStrategy*>(s) != NULL) {
+        return "Neutral";
+    }
+    if (dynamic_cast<CheaterPlayerStrategy*>(s) != NULL) {
+        return "Cheater";
+    }
+    return "none";
+}
+
+// The player with this name, NULL if the player is not in the game anymore
+Player* playerNamed(GameEngine& engine, string name) {
+    vector<Player*> players = *engine.getPlayers();
+    for (int i = 0; i < static_cast<int>(players.size()); i++) {
+        if (players[i]->getName() == name) {
+            return players[i];
+        }
+    }
+    return NULL;
+}
+
+// Prints every player with its strategy and territories
+void showStrategies(GameEngine& engine) {
+    vector<Player*> players = *engine.getPlayers();
+    for (int i = 0; i < static_cast<int>(players.size()); i++) {
+        cout << "  " << players[i]->getName() << " (" << strategyName(players[i]) << "):";
+        vector<Territory*> owned = players[i]->getTerritories();
+        for (int j = 0; j < static_cast<int>(owned.size()); j++) {
+            cout << " " << owned[j]->getName() << "(" << owned[j]->getArmies() << ")";
+        }
+        cout << endl;
+    }
+    cout << endl;
+}
+
+// Deletes the strategies of the players still in the game, the players do not delete them
+void deleteStrategies(GameEngine& engine) {
+    vector<Player*> players = *engine.getPlayers();
+    for (int i = 0; i < static_cast<int>(players.size()); i++) {
+        delete players[i]->getStrategy();
+        players[i]->setStrategy(NULL);
+    }
+}
+
+// Demo of the Human, Benevolent and Neutral strategies, and of a strategy change during play
+void testHumanBenevolentNeutral() {
+    cout << endl << "----- Human, Benevolent and Neutral strategies -----" << endl << endl;
+
+    GameEngine engine;
+    if (!engine.loadMap("maps/canada.map") || !engine.validateMap()) {
+        cout << "Could not load maps/canada.map" << endl;
+        return;
+    }
+    engine.addPlayer("Hugo");
+    engine.addPlayer("Ben");
+    engine.addPlayer("Neil");
+    engine.addPlayer("Ari");
+    if (!engine.gameStart()) {
+        return;
+    }
+
+    // Different players get different strategies
+    playerNamed(engine, "Hugo")->setStrategy(new HumanPlayerStrategy(playerNamed(engine, "Hugo")));
+    playerNamed(engine, "Ben")->setStrategy(new BenevolentPlayerStrategy(playerNamed(engine, "Ben")));
+    playerNamed(engine, "Neil")->setStrategy(new NeutralPlayerStrategy(playerNamed(engine, "Neil")));
+    playerNamed(engine, "Ari")->setStrategy(new AggressivePlayerStrategy(playerNamed(engine, "Ari")));
+    cout << "Start" << endl;
+    showStrategies(engine);
+
+    // Human decides from the console, the computer players decide on their own
+    cout << "--- Turn 1, Hugo (Human) types his orders, the others play automatically" << endl;
+    playTurn(engine);
+    cout << endl << "After turn 1, Ben (Benevolent) reinforced his weakest territories and attacked no one" << endl;
+    showStrategies(engine);
+
+    // A Neutral player that is attacked becomes Aggressive
+    Player* neil = playerNamed(engine, "Neil");
+    if (neil != NULL && strategyName(neil) != "Neutral") {
+        cout << "--- Neil was attacked during turn 1, so he is already " << strategyName(neil) << endl << endl;
+    }
+    else if (neil != NULL) {
+        cout << "--- Neil is " << strategyName(neil) << ", one of his territories is bombed" << endl;
+        vector<Territory*> owned = neil->getTerritories();
+        for (int i = 0; i < static_cast<int>(owned.size()); i++) {
+            vector<Territory*> near = owned[i]->getNeighbors();
+            Territory* from = NULL;
+            for (int j = 0; j < static_cast<int>(near.size()) && from == NULL; j++) {
+                if (near[j]->getPlayer() != neil && near[j]->getPlayer() != NULL) {
+                    from = near[j];
+                }
+            }
+            if (from != NULL) {
+                Bomb bomb(from->getPlayer(), owned[i]);
+                bomb.execute();
+                cout << bomb << endl;
+                break;
+            }
+        }
+        cout << "Neil is now " << strategyName(neil) << endl << endl;
+    }
+
+    // The strategy changes during play, the human player becomes Benevolent
+    Player* hugo = playerNamed(engine, "Hugo");
+    if (hugo != NULL) {
+        delete hugo->getStrategy();
+        hugo->setStrategy(new BenevolentPlayerStrategy(hugo));
+        cout << "Hugo switches from Human to Benevolent and now plays automatically" << endl;
+    }
+
+    cout << "--- Turn 2" << endl;
+    engine.reinforcementPhase();
+    playTurn(engine);
+    cout << endl << "After turn 2" << endl;
+    showStrategies(engine);
+
+    deleteStrategies(engine);
+}
+
 // Entry point
 int main() {
+#ifdef PART2_DIR
+    // run from part2/ so maps/canada.map is found
+    filesystem::current_path(PART2_DIR);
+#endif
     testPlayerStrategies();
+    testHumanBenevolentNeutral();
     Order::cleanup();
     return 0;
 }

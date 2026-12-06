@@ -71,4 +71,68 @@ class CheaterPlayerStrategy : public PlayerStrategy {
 		std::vector<Territory*> toDefend(std::string terr);
 };
 
+// Human player, every decision (order type, armies, territories, target player)
+// is asked to the user on the console
+class HumanPlayerStrategy : public PlayerStrategy {
+
+	public:
+		HumanPlayerStrategy();
+		HumanPlayerStrategy(Player* p);
+		HumanPlayerStrategy(const HumanPlayerStrategy& other);
+		~HumanPlayerStrategy();
+		HumanPlayerStrategy& operator=(const HumanPlayerStrategy& other);
+		friend std::ostream& operator<<(std::ostream& out, const HumanPlayerStrategy& s);
+
+		void issueOrder(std::string orderType, GameEngine& engine);
+		std::vector<Territory*> toDefend();
+		std::vector<Territory*> toAttack();
+		std::vector<Territory*> toAttack(std::string terr);
+		std::vector<Territory*> toDefend(std::string terr);
+
+	private:
+		// Creates one order of the given type from the user's answers, false if the user stopped typing
+		bool issueOneOrder(std::string orderType, GameEngine& engine);
+};
+
+// Benevolent computer player, protects its weakest territories and never attacks
+class BenevolentPlayerStrategy : public PlayerStrategy {
+
+	public:
+		BenevolentPlayerStrategy();
+		BenevolentPlayerStrategy(Player* p);
+		BenevolentPlayerStrategy(const BenevolentPlayerStrategy& other);
+		~BenevolentPlayerStrategy();
+		BenevolentPlayerStrategy& operator=(const BenevolentPlayerStrategy& other);
+		friend std::ostream& operator<<(std::ostream& out, const BenevolentPlayerStrategy& s);
+
+		void issueOrder(std::string orderType, GameEngine& engine);
+		std::vector<Territory*> toDefend();
+		std::vector<Territory*> toAttack();
+		std::vector<Territory*> toAttack(std::string terr);
+		std::vector<Territory*> toDefend(std::string terr);
+};
+
+// Neutral computer player, never issues an order. When one of its territories is
+// attacked (Advance battle or Bomb), the player becomes Aggressive.
+class NeutralPlayerStrategy : public PlayerStrategy {
+
+	public:
+		NeutralPlayerStrategy();
+		NeutralPlayerStrategy(Player* p);
+		NeutralPlayerStrategy(const NeutralPlayerStrategy& other);
+		~NeutralPlayerStrategy();
+		NeutralPlayerStrategy& operator=(const NeutralPlayerStrategy& other);
+		friend std::ostream& operator<<(std::ostream& out, const NeutralPlayerStrategy& s);
+
+		void issueOrder(std::string orderType, GameEngine& engine);
+		std::vector<Territory*> toDefend();
+		std::vector<Territory*> toAttack();
+		std::vector<Territory*> toAttack(std::string terr);
+		std::vector<Territory*> toDefend(std::string terr);
+
+		// Called by the attacking orders. If the defender is Neutral, it gets an
+		// Aggressive strategy and its Neutral strategy is deleted.
+		static void reactToAttack(Player* defender);
+};
+
 #endif

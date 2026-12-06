@@ -23,6 +23,8 @@ set(GAME_SOURCES
         part2/CommandProcessing.h
         part2/LoggingObserver.cpp
         part2/LoggingObserver.h
+        part2/PlayerStrategies.cpp
+        part2/PlayerStrategies.h
 )
 
 add_executable(MapDriver
@@ -72,3 +74,10 @@ add_executable(LoggingObserverDriver
         part2/LoggingObserverDriver.cpp
 )
 target_compile_definitions(LoggingObserverDriver PRIVATE PART2_DIR="${CMAKE_CURRENT_SOURCE_DIR}/part2")
+
+# Assignment 3, Part 1. Human, Aggressive, Benevolent, Neutral and Cheater strategies.
+add_executable(PlayerStrategiesDriver
+        ${GAME_SOURCES}
+        part2/PlayerStrategiesDriver.cpp
+)
+target_compile_definitions(PlayerStrategiesDriver PRIVATE PART2_DIR="${CMAKE_CURRENT_SOURCE_DIR}/part2")

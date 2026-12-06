@@ -403,7 +403,8 @@ void Advance::execute() {
         return;
     }
 
-    // Enemy territory, battle
+    // Enemy territory, battle. A Neutral defender becomes Aggressive.
+    NeutralPlayerStrategy::reactToAttack(targetTerritory->getPlayer());
     int defenders = targetTerritory->getArmies();
     sourceTerritory->setArmies(sourceTerritory->getArmies() - moving);
 
@@ -544,6 +545,8 @@ void Bomb::execute() {
         notify(this);
         return;
     }
+    // A Neutral player that is bombed becomes Aggressive
+    NeutralPlayerStrategy::reactToAttack(targetTerritory->getPlayer());
     int before = targetTerritory->getArmies();
     targetTerritory->setArmies(before / 2);
     setEffect("Bombed " + targetTerritory->getName() + ", armies went from " + to_string(before)
