@@ -81,3 +81,11 @@ add_executable(PlayerStrategiesDriver
         part2/PlayerStrategiesDriver.cpp
 )
 target_compile_definitions(PlayerStrategiesDriver PRIVATE PART2_DIR="${CMAKE_CURRENT_SOURCE_DIR}/part2")
+
+# Assignment 3, Part 2. Tournament mode. Run with no option (menu: console or
+# file, default part2/TournamentCommands.txt), with -console, or with -file <filename>
+add_executable(TournamentDriver
+        ${GAME_SOURCES}
+        part2/TournamentDriver.cpp
+)
+target_compile_definitions(TournamentDriver PRIVATE PART2_DIR="${CMAKE_CURRENT_SOURCE_DIR}/part2")
