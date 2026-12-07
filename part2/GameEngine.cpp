@@ -4,6 +4,8 @@
 #include <sstream>
 #include "CommandProcessing.h"
 #include "GameEngine.h"
+#include "PlayerStrategies.h"
+#include <iomanip>
 
 // Default constructor
 GameEngine::GameEngine() {
@@ -13,6 +15,7 @@ GameEngine::GameEngine() {
     deck = new Deck();
     mapLoader = new MapLoader();
     reinforcementPools = new std::vector<int>();
+	tournamentReport = new std::string();
 }
 
 // Copy constructor, the copy is watched by the same observers
@@ -26,7 +29,28 @@ GameEngine::GameEngine(const GameEngine& other) : Subject(other), ILoggable(othe
 	
     players = new std::vector<Player*>();
     for (Player* player : *other.players) {
-        players->push_back(new Player(*player));
+        Player* copiedPlayer = new Player(*player);
+        PlayerStrategy* strategy = player->getStrategy();
+        // Create an independent strategy for the copied player
+        if (dynamic_cast<AggressivePlayerStrategy*>(strategy)) {
+            copiedPlayer->setStrategy(new AggressivePlayerStrategy(copiedPlayer));
+        }
+        else if (dynamic_cast<BenevolentPlayerStrategy*>(strategy)) {
+            copiedPlayer->setStrategy(new BenevolentPlayerStrategy(copiedPlayer));
+        }
+        else if (dynamic_cast<NeutralPlayerStrategy*>(strategy)) {
+            copiedPlayer->setStrategy(new NeutralPlayerStrategy(copiedPlayer));
+        }
+        else if (dynamic_cast<CheaterPlayerStrategy*>(strategy)) {
+            copiedPlayer->setStrategy(new CheaterPlayerStrategy(copiedPlayer));
+        }
+        else if (dynamic_cast<HumanPlayerStrategy*>(strategy)) {
+            copiedPlayer->setStrategy(new HumanPlayerStrategy(copiedPlayer));
+        }
+        else {
+            copiedPlayer->setStrategy(nullptr);
+        }
+        players->push_back(copiedPlayer);
     }
 
 	if (gameMap != nullptr) {
@@ -54,6 +78,7 @@ GameEngine::GameEngine(const GameEngine& other) : Subject(other), ILoggable(othe
     deck = new Deck(*other.deck);
     mapLoader = new MapLoader();
     reinforcementPools = new std::vector<int>(*other.reinforcementPools);
+    tournamentReport = new std::string(*other.tournamentReport);
 }
 
 // Assignment operator
@@ -68,6 +93,7 @@ GameEngine& GameEngine::operator=(const GameEngine& other) {
         std::swap(deck, copy.deck);
         std::swap(mapLoader, copy.mapLoader);
         std::swap(reinforcementPools, copy.reinforcementPools);
+		std::swap(tournamentReport, copy.tournamentReport);
     }
 
     return *this;
@@ -78,6 +104,8 @@ GameEngine::~GameEngine() {
     delete currentState;
 
     for (Player* player : *players) {
+        delete player->getStrategy();      
+        player->setStrategy(nullptr);
         delete player;
     }
 
@@ -86,6 +114,7 @@ GameEngine::~GameEngine() {
     delete deck;
     delete mapLoader;
     delete reinforcementPools;
+    delete tournamentReport;
 }
 
 // Return current state as enum value
@@ -127,8 +156,11 @@ void GameEngine::transition(State newState) {
     notify(this);
 }
 
-// Log line written after a state transition
+// Returns the tournament report or the current state for logging
 std::string GameEngine::stringToLog() {
+    if (!tournamentReport->empty()) {
+        return *tournamentReport;
+    }
     return "Game engine new state: " + getStateName();
 }
 
@@ -196,6 +228,25 @@ bool GameEngine::addPlayer(const std::string& name) {
     reinforcementPools->push_back(0);
     transition(State::PlayersAdded);
     std::cout << "Player added: " << name << "\n";
+    return true;
+}
+
+bool GameEngine::assignStrategy(Player* player, const std::string& strategy) {
+    if (strategy == "Aggressive") {
+        player->setStrategy(new AggressivePlayerStrategy(player));
+    }
+    else if (strategy == "Benevolent") {
+        player->setStrategy(new BenevolentPlayerStrategy(player));
+    }
+    else if (strategy == "Neutral") {
+        player->setStrategy(new NeutralPlayerStrategy(player));
+    }
+    else if (strategy == "Cheater") {
+        player->setStrategy(new CheaterPlayerStrategy(player));
+    }
+    else {
+        return false;
+    }
     return true;
 }
 
@@ -273,7 +324,7 @@ std::ostream& operator<<(std::ostream& out, const GameEngine& engine) {
 // Startup phase which reads and executes commands until game starts
 void GameEngine::startupPhase(CommandProcessor* processor) {
     std::cout << "Game Startup Phase\n";
-    while (getState() != State::AssignReinforcement) {
+    while (getState() != State::AssignReinforcement && getState() != State::Win && getState() != State::End) {
         std::cout << "\nEnter command: ";
         Command* command = processor->getCommand();
         if (command == nullptr) {
@@ -303,13 +354,21 @@ void GameEngine::startupPhase(CommandProcessor* processor) {
         else if (name == "gamestart") {
             success = gameStart();
         }
+        else if (name == "tournament") {
+            runTournament(
+                processor->getTournamentMaps(),
+                processor->getTournamentStrategies(),
+                processor->getTournamentGames(),
+                processor->getTournamentMaxTurns()
+            );
+            success = true;
+        }
         if (success) {
             command->saveEffect("Command executed successfully.");
         }
         else {
             command->saveEffect("Command execution failed.");
         }
-
         std::cout << command->getEffect() << "\n";
     }
 }
@@ -368,12 +427,18 @@ void GameEngine::reinforcementPhase() {
 void GameEngine::issueOrdersPhase(){
 
 	std::cout << "Issue Orders Phase" << std::endl;
-	std::cout << "type: \"commit\" to end turn" << std::endl;
 	std::vector<Player*>::iterator it;
 	std::string playerInput;
 	int currentIndex=0;
 
 	for(it = players->begin(); it != players->end(); it++){
+		if ((*it)->getStrategy() != nullptr &&
+            dynamic_cast<HumanPlayerStrategy*>((*it)->getStrategy()) == nullptr) {
+            (*it)->getStrategy()->issueOrder("", *this);
+            currentIndex++;
+            continue;
+        }
+		std::cout << "type: \"commit\" to end turn" << std::endl;
 		std::cout << "turn of player: " << (*it)->getName() << std::endl;
 		std::cout << "reinforcements left: " << (*reinforcementPools)[currentIndex] << std::endl;
 		std::cout << "Current hand: " << *(*it)->getHand() << std::endl;
@@ -465,6 +530,128 @@ void GameEngine::executeOrdersPhase(){
 		transition(State::AssignReinforcement);
 	}
 }
+
+// Runs one tournament game until a winner is found or the turn limit is reached
+std::string GameEngine::mainGameLoop(int maxTurns) {
+    for (int turn = 1; turn <= maxTurns; turn++) {
+        std::cout << "\nTurn " << turn << " of " << maxTurns << "\n";
+
+        reinforcementPhase();
+        issueOrdersPhase();
+        executeOrdersPhase();
+
+        if (getState() == State::Win) {
+            Player* winner = gameMap->getTerritories().front()->getPlayer();
+            if (winner != nullptr) {
+                return winner->getName();
+            }
+        }
+    }
+    return "Draw";
+}
+
+// Resets the engine before starting another tournament game
+void GameEngine::resetGame() {
+    Order::cleanup();
+    for (Player* player : *players) {
+        delete player->getStrategy();
+        player->setStrategy(nullptr);
+        delete player;
+    }
+
+    players->clear();
+    delete gameMap;
+    gameMap = nullptr;
+    delete deck;
+    deck = new Deck();
+    reinforcementPools->clear();
+    transition(State::Start);
+}
+
+// Executes the specified number of games on each tournament map
+void GameEngine::runTournament(
+    const std::vector<std::string>& maps,
+    const std::vector<std::string>& strategies,
+    int numberOfGames,
+    int maxTurns) {
+    // Stores the result of every game for every map
+    std::vector<std::vector<std::string>> results;
+    for (const std::string& mapName : maps) {
+        std::vector<std::string> mapResults;
+        for (int game = 1; game <= numberOfGames; game++) {
+            resetGame();
+            std::cout << "\nPlaying map: " << mapName << " - Game " << game << "\n";
+            // Load and validate the map
+            if (!loadMap(mapName) || !validateMap()) {
+                mapResults.push_back("Invalid map");
+                continue;
+            }
+            // Create players and assign their strategies
+            bool playersCreated = true;
+            for (const std::string& strategy : strategies) {
+                if (!addPlayer(strategy)) {
+                    playersCreated = false;
+                    break;
+                }
+                if (!assignStrategy(players->back(), strategy)) {
+                    playersCreated = false;
+                    break;
+                }
+            }
+            // Start the game
+            if (!playersCreated || !gameStart()) {
+                mapResults.push_back("Setup failed");
+                continue;
+            }
+            // Play the game and save its result
+            std::string result = mainGameLoop(maxTurns);
+            mapResults.push_back(result);
+            std::cout << "Game result: " << result << "\n";
+        }
+        results.push_back(mapResults);
+    }
+
+    resetGame();
+
+    // Generate the tournament report
+    std::stringstream report;
+    report << "\nTournament mode:\n";
+    report << "M: ";
+    for (const std::string& mapName : maps) {
+        report << mapName << " ";
+    }
+    report << "\nP: ";
+    for (const std::string& strategy : strategies) {
+        report << strategy << " ";
+    }
+
+    report << "\nG: " << numberOfGames;
+    report << "\nD: " << maxTurns;
+    report << "\n\nResults:\n";
+    // Display column headings
+    report << std::left << std::setw(30) << "Map";
+    for (int game = 1; game <= numberOfGames; game++) {
+        report << std::setw(20)
+               << ("Game " + std::to_string(game));
+    }
+    report << "\n";
+    // Display the results for each map
+    for (size_t i = 0; i < maps.size(); i++) {
+        report << std::setw(30) << maps[i];
+        for (const std::string& result : results[i]) {
+            report << std::setw(20) << result;
+        }
+        report << "\n";
+    }
+
+    transition(State::Win);
+    // Save, display and log the tournament report
+    *tournamentReport = report.str();
+    std::cout << *tournamentReport;
+    notify(this);
+    tournamentReport->clear();
+}
+
 /////////////////////
 // winning condition
 
@@ -503,8 +690,10 @@ void::GameEngine::checkDefeatedPlayer(){
 	    if ((*itPlayers)->getTerritories().empty()) {
 	        std::cout << "Player " << (*itPlayers)->getName() << " was eliminated" << std::endl;
 
-	        size_t index = itPlayers - players->begin();                         // position, for the pools
-	        delete *itPlayers;                                                   // free the player
+	        size_t index = itPlayers - players->begin();                         // position, for the pools  
+			delete (*itPlayers)->getStrategy();
+            (*itPlayers)->setStrategy(nullptr);
+            delete *itPlayers;
 	        itPlayers = players->erase(itPlayers);                                // it now points at the next player
 	        reinforcementPools->erase(reinforcementPools->begin() + index); // keep both vectors aligned
 	    }
@@ -530,7 +719,7 @@ void GameEngine::endingPhase(CommandProcessor* processor){
             break;
         }
 		if (processor->validate(command, this) && State::Start == processor->nextState(command)) {
-			*this = GameEngine();
+			resetGame();
 		}
 		else if(processor->validate(command, this) && State::End == processor->nextState(command)) {
 			transition(processor->nextState(command));
