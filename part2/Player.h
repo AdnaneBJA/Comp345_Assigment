@@ -16,7 +16,7 @@ class PlayerStrategy;
 // A player of the game. A player owns a collection of territories (from Map.h),
 // a hand of cards (Hand, from Cards.h) and a list of orders (OrdersList, from
 // Orders.h). Every data member is a pointer. The player owns (and deletes) its
-// name, its hand and its orders list, but the territories belong to the Map, so
+// name, its hand, its orders list and its strategy, but the territories belong to the Map, so
 // the player only keeps pointers to them and never deletes them.
 class Player {
 
@@ -41,7 +41,7 @@ class Player {
 		// setter
 		void setStrategy(PlayerStrategy* newStrat);
 
-		// needed methods
+		// these methods only delegate to the player's strategy
 		std::vector<Territory*> toDefend();
 		std::vector<Territory*> toAttack();
 		std::vector<Territory*> toAttack(std::string terr);

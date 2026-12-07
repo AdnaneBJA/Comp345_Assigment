@@ -253,6 +253,7 @@ std::string Continent::getName() {
     return *name;
 }
 
+// Getter of the bonus armies for owning the whole continent
 int Continent::getControlBonus(){
 	return *control_bonus;
 }

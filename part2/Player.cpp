@@ -13,7 +13,7 @@ Player::Player()
 	  hand(new Hand()),
 	  ordersOfPlayer(new OrdersList())
 	  {
-	   ps =  nullptr;
+	   ps = new HumanPlayerStrategy(this);
 	  }
 
 // constructor: a player with the given name, no territories, an empty hand and
@@ -24,7 +24,7 @@ Player::Player(std::string n)
 	  hand(new Hand()),
 	  ordersOfPlayer(new OrdersList())
 	{
-	  ps =  nullptr;
+	  ps = new HumanPlayerStrategy(this);
 	}
 
 // new parameterized constructor with the player strategy
@@ -35,28 +35,33 @@ Player::Player(std::string n, PlayerStrategy* psInput)
 	  ordersOfPlayer(new OrdersList())
 	{
 	 ps = psInput;
+	 if (ps != nullptr) {
+		ps->setPlayerOfStrategy(this);
+	 }
 	}
 
 // copy constructor: deep-copies the name, the hand and the orders (Hand and
-// OrdersList copy their cards and orders). The territory pointers are copied
-// as-is because the Map owns the territories.
+// OrdersList copy their cards and orders) and gives the copy its own strategy
+// of the same kind. The territory pointers are copied as-is because the Map
+// owns the territories.
 Player::Player(const Player& p)
 	: name(new std::string(*p.name)),
 	  territoriesOfPlayer(new std::vector<Territory*>(*p.territoriesOfPlayer)),
 	  hand(new Hand(*p.hand)),
 	  ordersOfPlayer(new OrdersList(*p.ordersOfPlayer))
 	{
-	ps = p.ps;
+	ps = PlayerStrategy::copyFor(p.ps, this);
 	}
 
-// destructor: deletes what the player owns (name, territory list, hand and
-// orders). The territories themselves belong to the Map and are not deleted.
+// destructor: deletes what the player owns (name, territory list, hand,
+// orders and strategy). The territories themselves belong to the Map and are not deleted.
 Player::~Player() {
 
 	delete name;
 	delete territoriesOfPlayer;
 	delete hand;
 	delete ordersOfPlayer;
+	delete ps;
 
 	ps = nullptr;
 
@@ -75,6 +80,7 @@ Player& Player::operator=(const Player& p) {
 		*territoriesOfPlayer = *p.territoriesOfPlayer;
 		*hand = *p.hand;
 		*ordersOfPlayer = *p.ordersOfPlayer;
+		setStrategy(PlayerStrategy::copyFor(p.ps, this));
 	}
 
 	return *this;
@@ -114,281 +120,46 @@ OrdersList* Player::getOrders() const {
 	return ordersOfPlayer;
 }
 
-// this method returns a list of territories that need defense. If a given
-// player territory has less than 3 armies then it is added to the list or if it borders an enemy
+// the territories the player wants to defend, decided by its strategy
 std::vector<Territory*> Player::toDefend() {
-
-	std::vector<Territory*> territoriesToDefend;
-
-	for (Territory* terr: *territoriesOfPlayer) {
-		for(Territory* terrNeighbours: terr->getNeighbors()){
-			if (terr->getArmies() < 3 || terrNeighbours->getPlayer() != this) {
-				territoriesToDefend.push_back(terr);
-				break;
-			}
-		}
-
+	if (ps == nullptr) {
+		return std::vector<Territory*>();
 	}
-
-	if(territoriesToDefend.empty()){
-		std::cout << "there are no possible targets" << std::endl;
-	}
-
-	return territoriesToDefend;
+	return ps->toDefend();
 }
 
-// return territories based on adjacency related to the passed name of the territory. Territories returned belong to the same player
+// own neighbours of one of the player's territories, decided by its strategy
 std::vector<Territory*> Player::toDefend(std::string nameOrigin) {
-
-	std::vector<Territory*> territoriesToDefend;
-	Territory terrOrigin;
-
-	for(size_t a=0; a < (*territoriesOfPlayer).size(); a++){
-		if((*territoriesOfPlayer)[a]->getName() == nameOrigin){
-			terrOrigin = *((*territoriesOfPlayer)[a]);
-		}
+	if (ps == nullptr) {
+		return std::vector<Territory*>();
 	}
-
-	std::vector<Territory*> neighbours = terrOrigin.getNeighbors();
-
-
-	for(size_t a=0; a < neighbours.size(); a++){
-		if(neighbours[a]->getPlayer() == this){
-			territoriesToDefend.push_back(neighbours[a]);
-		}
-	}
-
-	if(territoriesToDefend.empty()){
-		std::cout << "there are no possible targets" << std::endl;
-	}
-
-
-	return territoriesToDefend;
-
-
+	return ps->toDefend(nameOrigin);
 }
 
-
-// this method checks the neighbours of each territory belonging to a player.
-// If the territory does not belong to the current player, then it is added to
-// the territories to be attacked (each territory only once)
+// the enemy territories the player wants to attack, decided by its strategy
 std::vector<Territory*> Player::toAttack() {
-
-	std::vector<Territory*> enemyTerritoriesToAttack;
-	for (Territory* terr: *territoriesOfPlayer) {
-		for (Territory* neighbourTerr: terr->getNeighbors()) {
-			bool alreadyAdded = std::find(enemyTerritoriesToAttack.begin(), enemyTerritoriesToAttack.end(), neighbourTerr) != enemyTerritoriesToAttack.end();
-			if (neighbourTerr->getPlayer() != this && !alreadyAdded) {
-				enemyTerritoriesToAttack.push_back(neighbourTerr);
-			}
-		}
+	if (ps == nullptr) {
+		return std::vector<Territory*>();
 	}
-
-	if(enemyTerritoriesToAttack.empty()){
-		std::cout << "there are no possible targets" << std::endl;
-	}
-
-	return enemyTerritoriesToAttack;
+	return ps->toAttack();
 }
 
-// this attack is based on adjacency. Only show those territories that are next to
-// selected territory that belong to the enemy
-std::vector<Territory*> Player::toAttack(std::string nameOrigin){
-
-	std::vector<Territory*> enemyTerritoriesToAttack;
-	Territory terrOrigin;
-
-	for(size_t a=0; a < (*territoriesOfPlayer).size(); a++){
-		if((*territoriesOfPlayer)[a]->getName() == nameOrigin){
-			terrOrigin = *((*territoriesOfPlayer)[a]);
-		}
+// enemy neighbours of one of the player's territories, decided by its strategy
+std::vector<Territory*> Player::toAttack(std::string nameOrigin) {
+	if (ps == nullptr) {
+		return std::vector<Territory*>();
 	}
-
-	std::vector<Territory*> neighbours = terrOrigin.getNeighbors();
-
-
-	for(size_t a=0; a < neighbours.size(); a++){
-		if(neighbours[a]->getPlayer() != this){
-			enemyTerritoriesToAttack.push_back(neighbours[a]);
-		}
-	}
-
-	if(enemyTerritoriesToAttack.empty()){
-		std::cout << "there are no possible targets" << std::endl;
-	}
-
-
-	return enemyTerritoriesToAttack;
-
+	return ps->toAttack(nameOrigin);
 }
 
-// this method creates an Order object of the given type (deploy, advance, bomb,
-// blockade, airlift or negotiate) and adds it to the player's list of orders.
-// The targets are taken from toDefend() and toAttack().
-void Player::issueOrder(std::string orderType,GameEngine& engine) {
-
-	std::vector<Territory*> defend = toDefend();
-	std::vector<Territory*> attack = toAttack();
-
-	Order* order;
-
-	//deploy logic. asking player for input based on action
-	if(orderType == "deploy"){
-		int armiesToDeploy;
-		std::string targetTerr;
-		std::cout << "enter number of armies to deploy: ";
-		std:: cin >> armiesToDeploy;
-		int currentReinforcements = engine.getReinforcementPool(this);
-		if(armiesToDeploy > currentReinforcements){
-			std::cout << "cannot deploy more than " << currentReinforcements << " armies" << std::endl;
-			return;
-		}
-		else{
-			engine.setReinforcementPool(this, currentReinforcements-armiesToDeploy);
-		}
-		printTerritories(defend);
-		std::cout << "enter target territory" << std::endl;
-		std:: cin >> targetTerr;
-		order = new Deploy(this, armiesToDeploy, findTerritory(knownTerritories(), targetTerr));
-		ordersOfPlayer->addOrder(order);
-		std::cout << "order of type " << orderType << " created" << std::endl;
-
+// creates orders and adds them to the player's list; how they are chosen is
+// decided by the player's strategy (the user for a human player)
+void Player::issueOrder(std::string orderType, GameEngine& engine) {
+	if (ps == nullptr) {
+		std::cout << *name << " has no strategy and cannot issue orders" << std::endl;
+		return;
 	}
-	else if(orderType == "advance"){
-		int advanceOption;
-		std::cout << "execute a defensive move: 1" << std::endl;
-		std::cout << "execute an attacking move: 2" << std::endl;
-		std::cin >> advanceOption;
-		int armiesToMove;
-		std::string originTerr;
-		std::string destinationTerr;
-		switch(advanceOption){
-			case 1:
-			// moving towards friendly territory
-				std::cout << "enter number of armies to move: ";
-				std:: cin >> armiesToMove;
-				printTerritories(*territoriesOfPlayer);
-				std::cout << "enter origin territory" << std::endl;
-				std:: cin >> originTerr;
-				defend = toDefend(originTerr);
-				printTerritories(defend);
-				std::cout << "enter destination territory" << std::endl;
-				std::cin >> destinationTerr;
-
-				order = new Advance(this, armiesToMove, findTerritory(knownTerritories(), originTerr), findTerritory(knownTerritories(), destinationTerr));
-				ordersOfPlayer->addOrder(order);
-				std::cout << "order of type " << orderType << " created" << std::endl;
-
-				break;
-			case 2:
-				// moving towards enemy territory
-				std::cout << "All possible enemy targets" << std::endl;
-				printTerritories(attack);
-				std::cout << std::endl;
-
-				std::cout << "enter number of armies to move: ";
-				std:: cin >> armiesToMove;
-				std::cout << std::endl;
-
-				printTerritories(*territoriesOfPlayer);
-				std::cout << "enter origin territory" << std::endl;
-				std:: cin >> originTerr;
-				std::cout << std::endl;
-
-				std::cout << "List of possible targets from " << originTerr << std::endl;
-				attack = toAttack(originTerr);
-				printTerritories(attack);
-				std::cout << "enter target enemy territory: ";
-				std::cin >> destinationTerr;
-
-				order = new Advance(this, armiesToMove, findTerritory(knownTerritories(), originTerr), findTerritory(knownTerritories(), destinationTerr));
-				ordersOfPlayer->addOrder(order);
-				std::cout << "order of type " << orderType << " created" << std::endl;
-
-				break;
-			default:
-				std::cout << "please enter a correct option" << std::endl;
-				break;
-		}
-	}
-	else if(orderType == "bomb"){
-
-		if (!spendCard(CardType::Bomb, engine.getDeck())) {
-	        std::cout << "You have no bomb card.\n";
-	        return;
-	    }
-
-		std::string targetTerr;
-		std::cout << "select a territory to bomb" << std::endl;
-		printTerritories(attack);
-		std::cin >> targetTerr;
-
-
-		order = new Bomb(this, findTerritory(knownTerritories(), targetTerr));
-		ordersOfPlayer->addOrder(order);
-		std::cout << "order of type " << orderType << " created" << std::endl;
-	}
-	else if(orderType == "blockade"){
-
-		if (!spendCard(CardType::Blockade, engine.getDeck())) {
-	        std::cout << "You have no blockade card.\n";
-	        return;
-	    }
-
-		std::string targetTerr;
-		std::cout << "select a territory to blockade" << std::endl;
-		printTerritories(defend);
-		std::cin >> targetTerr;
-
-		order = new Blockade(this, findTerritory(knownTerritories(), targetTerr));
-		ordersOfPlayer->addOrder(order);
-		std::cout << "order of type " << orderType << " created" << std::endl;
-	}
-	else if(orderType == "airlift"){
-
-		if (!spendCard(CardType::Airlift, engine.getDeck())) {
-	        std::cout << "You have no airlift card.\n";
-	        return;
-	    }
-
-		int armiestoMove;
-		std::string originTerr;
-		std::string targetTerr;
-		std::cout << "select the amount of armies to be moved" << std::endl;
-		std::cin >> armiestoMove;
-
-		std::cout << "select a territory to airlift from" << std::endl;
-		printTerritories(*territoriesOfPlayer);
-		std::cin >> originTerr;
-
-		std::cout << "select the destination of airlift" << std::endl;
-		printTerritories(*territoriesOfPlayer);
-		std::cin >> targetTerr;
-
-		order = new Airlift(this, armiestoMove, findTerritory(knownTerritories(), originTerr), findTerritory(knownTerritories(), targetTerr));
-		ordersOfPlayer->addOrder(order);
-		std::cout << "order of type " << orderType << " created" << std::endl;
-
-	}
-	else if(orderType == "negotiate"){
-
-		if (!spendCard(CardType::Diplomacy, engine.getDeck())) {
-	        std::cout << "You have no diplomacy card.\n";
-	        return;
-	    }
-
-		std::string targetPlayer;
-		std::cout << "select player to negotiate with" << std::endl;
-		std::cin >> targetPlayer;
-
-		order = new Negotiate(this, findPlayer(targetPlayer));
-		ordersOfPlayer->addOrder(order);
-		std::cout << "order of type " << orderType << " created" << std::endl;
-
-	}
-	else{
-		std::cout << "Unknown order type: " << orderType << std::endl;
-	}
+	ps->issueOrder(orderType, engine);
 }
 
 // this method adds a territory to a player and sets the territory's owner to this player
@@ -467,10 +238,20 @@ bool Player::spendCard(CardType type, Deck* deck) {
 }
 
 
+// getter of the player's strategy
 PlayerStrategy* Player::getStrategy(){
 	return ps;
 }
 
+// setter of the player's strategy, the strategy can change during play. The
+// player owns its strategy, so the old one is deleted.
 void Player::setStrategy(PlayerStrategy* newStrat){
-	this->ps = newStrat;
+	if (newStrat == ps) {
+		return;
+	}
+	delete ps;
+	ps = newStrat;
+	if (ps != nullptr) {
+		ps->setPlayerOfStrategy(this);
+	}
 }

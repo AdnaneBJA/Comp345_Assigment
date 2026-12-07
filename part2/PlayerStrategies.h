@@ -28,6 +28,9 @@ class PlayerStrategy{
 		void setPlayerOfStrategy(Player* newPlayer);
 		Player* getPlayerOfStrategy();
 
+		// New strategy of the same kind as s for the given player, NULL if s is NULL
+		static PlayerStrategy* copyFor(const PlayerStrategy* s, Player* owner);
+
 	private:
 		Player* p;
 };
@@ -131,7 +134,7 @@ class NeutralPlayerStrategy : public PlayerStrategy {
 		std::vector<Territory*> toDefend(std::string terr);
 
 		// Called by the attacking orders. If the defender is Neutral, it gets an
-		// Aggressive strategy and its Neutral strategy is deleted.
+		// Aggressive strategy (the player deletes its Neutral strategy).
 		static void reactToAttack(Player* defender);
 };
 

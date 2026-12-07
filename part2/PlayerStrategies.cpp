@@ -130,6 +130,26 @@ Player* PlayerStrategy::getPlayerOfStrategy(){
 	return p;
 }
 
+// New strategy of the same kind for another player, used when a player is copied
+PlayerStrategy* PlayerStrategy::copyFor(const PlayerStrategy* s, Player* owner) {
+	if (dynamic_cast<const HumanPlayerStrategy*>(s) != NULL) {
+		return new HumanPlayerStrategy(owner);
+	}
+	if (dynamic_cast<const AggressivePlayerStrategy*>(s) != NULL) {
+		return new AggressivePlayerStrategy(owner);
+	}
+	if (dynamic_cast<const BenevolentPlayerStrategy*>(s) != NULL) {
+		return new BenevolentPlayerStrategy(owner);
+	}
+	if (dynamic_cast<const NeutralPlayerStrategy*>(s) != NULL) {
+		return new NeutralPlayerStrategy(owner);
+	}
+	if (dynamic_cast<const CheaterPlayerStrategy*>(s) != NULL) {
+		return new CheaterPlayerStrategy(owner);
+	}
+	return NULL;
+}
+
 
 // AggressivePlayerStrategy
 
@@ -835,8 +855,8 @@ void NeutralPlayerStrategy::issueOrder(string orderType, GameEngine& engine) {
 	cout << p->getName() << " is neutral and issues no order" << endl;
 }
 
-// If the attacked player is Neutral, it becomes Aggressive. The player does not
-// delete its strategies, so the old Neutral strategy is deleted here.
+// If the attacked player is Neutral, it becomes Aggressive. setStrategy() deletes
+// the old Neutral strategy, which is not running at this point.
 void NeutralPlayerStrategy::reactToAttack(Player* defender) {
 	if (defender == NULL) {
 		return;
@@ -846,6 +866,5 @@ void NeutralPlayerStrategy::reactToAttack(Player* defender) {
 		return;
 	}
 	defender->setStrategy(new AggressivePlayerStrategy(defender));
-	delete neutral;
 	cout << defender->getName() << " was attacked and changes from Neutral to Aggressive" << endl;
 }

@@ -150,15 +150,6 @@ void showStrategies(GameEngine& engine) {
     cout << endl;
 }
 
-// Deletes the strategies of the players still in the game, the players do not delete them
-void deleteStrategies(GameEngine& engine) {
-    vector<Player*> players = *engine.getPlayers();
-    for (int i = 0; i < static_cast<int>(players.size()); i++) {
-        delete players[i]->getStrategy();
-        players[i]->setStrategy(NULL);
-    }
-}
-
 // Demo of the Human, Benevolent and Neutral strategies, and of a strategy change during play
 void testHumanBenevolentNeutral() {
     cout << endl << "----- Human, Benevolent and Neutral strategies -----" << endl << endl;
@@ -219,7 +210,6 @@ void testHumanBenevolentNeutral() {
     // The strategy changes during play, the human player becomes Benevolent
     Player* hugo = playerNamed(engine, "Hugo");
     if (hugo != NULL) {
-        delete hugo->getStrategy();
         hugo->setStrategy(new BenevolentPlayerStrategy(hugo));
         cout << "Hugo switches from Human to Benevolent and now plays automatically" << endl;
     }
@@ -229,8 +219,6 @@ void testHumanBenevolentNeutral() {
     playTurn(engine);
     cout << endl << "After turn 2" << endl;
     showStrategies(engine);
-
-    deleteStrategies(engine);
 }
 
 // Entry point

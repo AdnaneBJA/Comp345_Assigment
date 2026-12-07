@@ -26,7 +26,9 @@ using namespace std;
 #define TOURNAMENT_COMMANDS_FILE "TournamentCommands.txt"
 #endif
 
-// Demonstrates tournament command validation and execution
+// Demonstrates tournament command validation and execution. After a tournament
+// the engine is in the win state: "replay" goes back to the start state so
+// another tournament can be entered, "quit" (or the end of the input) stops.
 void testTournament(CommandProcessor* processor) {
     LogObserver logger;
     logger.clearLog();
@@ -37,7 +39,14 @@ void testTournament(CommandProcessor* processor) {
     processor->attach(&logger);
 
     // Read, validate and execute tournament commands
-    engine.startupPhase(processor);
+    while (engine.getState() == GameEngine::State::Start) {
+        engine.startupPhase(processor);
+        std::cout << "\nState after the startup phase: "
+                  << engine.getStateName() << "\n";
+        if (engine.getState() == GameEngine::State::Win) {
+            engine.endingPhase(processor);
+        }
+    }
     std::cout << "\nFinal state: "
               << engine.getStateName() << "\n";
 

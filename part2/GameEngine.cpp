@@ -29,28 +29,8 @@ GameEngine::GameEngine(const GameEngine& other) : Subject(other), ILoggable(othe
 	
     players = new std::vector<Player*>();
     for (Player* player : *other.players) {
-        Player* copiedPlayer = new Player(*player);
-        PlayerStrategy* strategy = player->getStrategy();
-        // Create an independent strategy for the copied player
-        if (dynamic_cast<AggressivePlayerStrategy*>(strategy)) {
-            copiedPlayer->setStrategy(new AggressivePlayerStrategy(copiedPlayer));
-        }
-        else if (dynamic_cast<BenevolentPlayerStrategy*>(strategy)) {
-            copiedPlayer->setStrategy(new BenevolentPlayerStrategy(copiedPlayer));
-        }
-        else if (dynamic_cast<NeutralPlayerStrategy*>(strategy)) {
-            copiedPlayer->setStrategy(new NeutralPlayerStrategy(copiedPlayer));
-        }
-        else if (dynamic_cast<CheaterPlayerStrategy*>(strategy)) {
-            copiedPlayer->setStrategy(new CheaterPlayerStrategy(copiedPlayer));
-        }
-        else if (dynamic_cast<HumanPlayerStrategy*>(strategy)) {
-            copiedPlayer->setStrategy(new HumanPlayerStrategy(copiedPlayer));
-        }
-        else {
-            copiedPlayer->setStrategy(nullptr);
-        }
-        players->push_back(copiedPlayer);
+        // the copied player gets its own strategy of the same kind
+        players->push_back(new Player(*player));
     }
 
 	if (gameMap != nullptr) {
@@ -103,9 +83,8 @@ GameEngine& GameEngine::operator=(const GameEngine& other) {
 GameEngine::~GameEngine() {
     delete currentState;
 
+    // each player deletes its own strategy
     for (Player* player : *players) {
-        delete player->getStrategy();      
-        player->setStrategy(nullptr);
         delete player;
     }
 
@@ -231,6 +210,8 @@ bool GameEngine::addPlayer(const std::string& name) {
     return true;
 }
 
+// Gives a tournament player the computer strategy with the given name (the
+// player deletes its previous strategy), false if the name is unknown
 bool GameEngine::assignStrategy(Player* player, const std::string& strategy) {
     if (strategy == "Aggressive") {
         player->setStrategy(new AggressivePlayerStrategy(player));
@@ -432,9 +413,10 @@ void GameEngine::issueOrdersPhase(){
 	int currentIndex=0;
 
 	for(it = players->begin(); it != players->end(); it++){
+		// a computer player decides all its orders at once through its strategy
 		if ((*it)->getStrategy() != nullptr &&
             dynamic_cast<HumanPlayerStrategy*>((*it)->getStrategy()) == nullptr) {
-            (*it)->getStrategy()->issueOrder("", *this);
+            (*it)->issueOrder("", *this);
             currentIndex++;
             continue;
         }
@@ -447,8 +429,6 @@ void GameEngine::issueOrdersPhase(){
 		std::cout <<  "\ninfo entered: " << playerInput << std::endl;
 
 		while(playerInput != "commit"){
-
-//			(*reinforcementPools)[currentIndex] = 0; only meant for testing
 
 			if((*reinforcementPools)[currentIndex] > 0 && playerInput != "deploy"){
 				std::cout << "please deploy all available armies before entering another order" << std::endl;
@@ -553,9 +533,8 @@ std::string GameEngine::mainGameLoop(int maxTurns) {
 // Resets the engine before starting another tournament game
 void GameEngine::resetGame() {
     Order::cleanup();
+    // each player deletes its own strategy
     for (Player* player : *players) {
-        delete player->getStrategy();
-        player->setStrategy(nullptr);
         delete player;
     }
 
@@ -691,9 +670,7 @@ void::GameEngine::checkDefeatedPlayer(){
 	        std::cout << "Player " << (*itPlayers)->getName() << " was eliminated" << std::endl;
 
 	        size_t index = itPlayers - players->begin();                         // position, for the pools  
-			delete (*itPlayers)->getStrategy();
-            (*itPlayers)->setStrategy(nullptr);
-            delete *itPlayers;
+	        delete *itPlayers;                                                   // also deletes its strategy
 	        itPlayers = players->erase(itPlayers);                                // it now points at the next player
 	        reinforcementPools->erase(reinforcementPools->begin() + index); // keep both vectors aligned
 	    }
@@ -740,14 +717,17 @@ Map* GameEngine::getMap() const {
     return gameMap;
 }
 
+// Players of the game, owned by the engine
 std::vector<Player*>* GameEngine::getPlayers() const {
     return players;
 }
 
+// Deck of the game, owned by the engine
 Deck* GameEngine::getDeck() const {
     return deck;
 }
 
+// Reinforcement pool of a player, -1 if the player is not in the game
 int GameEngine::getReinforcementPool(Player* player) const {
     for (size_t i = 0; i < players->size(); i++) {
         if ((*players)[i] == player) {
@@ -758,6 +738,7 @@ int GameEngine::getReinforcementPool(Player* player) const {
     return -1;
 }
 
+// Sets the reinforcement pool of a player
 void GameEngine::setReinforcementPool(Player* player, int newAmount){
 
     for (size_t i = 0; i < players->size(); i++) {

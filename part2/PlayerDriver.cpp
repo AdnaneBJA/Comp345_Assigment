@@ -77,7 +77,7 @@ int main() {
 	std::cout << p2 << std::endl;
 
 	std::cout << "=== 3. toDefend() and toAttack() for player one ===" << std::endl;
-	std::cout << "Territories to defend (less than 3 armies):" << std::endl;
+	std::cout << "Territories to defend (a human player can choose any of its own):" << std::endl;
 	Player::printTerritories(p1.toDefend());
 	std::cout << "Territories to attack (enemy neighbours):" << std::endl;
 	Player::printTerritories(p1.toAttack());

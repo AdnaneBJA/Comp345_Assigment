@@ -3,3 +3,6 @@ tournament -M maps/canada.map -P Human Cheater -G 1 -D 10
 tournament -M maps/canada.map -P Aggressive Cheater -G 6 -D 10
 tournament -M maps/canada.map -P Aggressive -G 1 -D 10
 tournament -M maps/canada.map maps/bigeurope.map -P Aggressive Benevolent Neutral Cheater -G 3 -D 10
+replay
+tournament -M maps/canada.map maps/risk.map -P Benevolent Neutral -G 2 -D 10
+quit
