@@ -17,6 +17,7 @@
 
 #include "CommandProcessing.h"
 #include "GameEngine.h"
+#include "LoggingObserver.h" 
 
 using namespace std;
 
@@ -25,56 +26,24 @@ using namespace std;
 #define TOURNAMENT_COMMANDS_FILE "TournamentCommands.txt"
 #endif
 
-// Prints the parameters the game engine will use for the tournament
-void printTournamentParameters(const CommandProcessor& processor) {
-    cout << "  M:";
-    for (const string& map : processor.getTournamentMaps()) {
-        cout << " " << map;
-    }
-    cout << endl << "  P:";
-    for (const string& strategy : processor.getTournamentStrategies()) {
-        cout << " " << strategy;
-    }
-    cout << endl << "  G: " << processor.getTournamentGames() << endl;
-    cout << "  D: " << processor.getTournamentMaxTurns() << endl;
-}
-
-// Reads every command and validates it in the start state. Invalid tournament
-// commands are rejected with the reason, valid ones show their parameters.
+// Demonstrates tournament command validation and execution
 void testTournament(CommandProcessor* processor) {
+    LogObserver logger;
+    logger.clearLog();
     GameEngine engine;
 
-    cout << endl << "--- 1) Tournament commands validated in the start state ---" << endl;
-    while (true) {
-        cout << endl << "[" << engine.getStateName() << "] > ";
-        Command* command = processor->getCommand();
-        if (command == nullptr) {
-            cout << endl << "No more commands." << endl;
-            break;
-        }
-        if (command->getCommand() == "quit") {
-            command->saveEffect("Demonstration stopped.");
-            break;
-        }
-        if (processor->validate(command, &engine)) {
-            command->saveEffect("Valid tournament command, ready for the game engine.");
-            cout << *command << endl;
-            printTournamentParameters(*processor);
-        }
-        else {
-            cout << *command << endl;
-        }
-    }
+    // Attach the logging observer
+    engine.attach(&logger);
+    processor->attach(&logger);
 
-    cout << endl << "--- 2) The tournament command is only valid in the start state ---" << endl;
-    GameEngine laterEngine;
-    laterEngine.transition(GameEngine::State::MapLoaded);
-    CommandProcessor stateProcessor;
-    Command stateCommand("tournament -M maps/canada.map -P Aggressive Cheater -G 1 -D 10");
-    stateProcessor.validate(&stateCommand, &laterEngine);
-    cout << stateCommand << endl;
+    // Read, validate and execute tournament commands
+    engine.startupPhase(processor);
+    std::cout << "\nFinal state: "
+              << engine.getStateName() << "\n";
 
-    cout << endl << *processor << endl;
+    // Detach the observer before it is destroyed
+    engine.detach(&logger);
+    processor->detach(&logger);
 }
 
 // Asks the user to choose between the console and a file (used when the
@@ -119,6 +88,7 @@ void waitForEnter() {
 // Creates the console or the file command processor, from the command line
 // option if one is given or from a menu otherwise, then runs the demonstration
 int main(int argc, char* argv[]) {
+
 #ifdef PART2_DIR
     // run from part2/ so TournamentCommands.txt and maps/ are found
     filesystem::current_path(PART2_DIR);
