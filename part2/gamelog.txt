@@ -1,0 +1,546 @@
+Command saved: "tournament -M maps/canada.map -P Aggressive Cheater -G 1 -D 5"
+Command: "tournament -M maps/canada.map -P Aggressive Cheater -G 1 -D 5" | Effect: Invalid tournament: -D must be from 10 to 50, 5 given. Usage: tournament -M <listofmapfiles> -P <listofplayerstrategies> -G <numberofgames> -D <maxnumberofturns>
+Command saved: "tournament -M maps/canada.map -P Human Cheater -G 1 -D 10"
+Command: "tournament -M maps/canada.map -P Human Cheater -G 1 -D 10" | Effect: Invalid tournament: Human cannot play in a tournament, only computer strategies can. Usage: tournament -M <listofmapfiles> -P <listofplayerstrategies> -G <numberofgames> -D <maxnumberofturns>
+Command saved: "tournament -M maps/canada.map -P Aggressive Cheater -G 6 -D 10"
+Command: "tournament -M maps/canada.map -P Aggressive Cheater -G 6 -D 10" | Effect: Invalid tournament: -G must be from 1 to 5, 6 given. Usage: tournament -M <listofmapfiles> -P <listofplayerstrategies> -G <numberofgames> -D <maxnumberofturns>
+Command saved: "tournament -M maps/canada.map -P Aggressive -G 1 -D 10"
+Command: "tournament -M maps/canada.map -P Aggressive -G 1 -D 10" | Effect: Invalid tournament: -P needs 2 to 4 player strategies, 1 given. Usage: tournament -M <listofmapfiles> -P <listofplayerstrategies> -G <numberofgames> -D <maxnumberofturns>
+Command saved: "tournament -M maps/canada.map maps/bigeurope.map -P Aggressive Benevolent Neutral Cheater -G 3 -D 10"
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 7 armies to Ontario-North)
+Order added to list: Deploy (Benevolent deploys 7 armies to NU-Baffin_Island)
+Order added to list: Deploy (Benevolent deploys 7 armies to Northwest_Territories-Continental)
+Order added to list: Deploy (Benevolent deploys 7 armies to N&L-Labrador)
+Order added to list: Deploy (Benevolent deploys 7 armies to Quebec-South)
+Order added to list: Deploy (Benevolent deploys 6 armies to N&L-Newfoundland)
+Order added to list: Deploy (Benevolent deploys 6 armies to British_Columbia-South)
+Order added to list: Deploy (Benevolent deploys 6 armies to New_Brunswick)
+Order added to list: Deploy (Aggressive deploys 53 armies to NU-Northern_Islands)
+Order added to list: Advance (Aggressive advances 14 armies from NU-Northern_Islands to Nunavut-Continental)
+Order added to list: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NU-Baffin_Island)
+Order added to list: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NU-Victoria_Island-East)
+Order added to list: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NT-Northern_Islands)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 7 armies to Ontario-North) | Effect: INVALID, Ontario-North does not belong to Benevolent.
+Order executed: Deploy (Aggressive deploys 53 armies to NU-Northern_Islands) | Effect: INVALID, NU-Northern_Islands does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 7 armies to NU-Baffin_Island) | Effect: Deployed 7 armies to NU-Baffin_Island, now 7.
+Order executed: Deploy (Benevolent deploys 7 armies to Northwest_Territories-Continental) | Effect: INVALID, Northwest_Territories-Continental does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 7 armies to N&L-Labrador) | Effect: Deployed 7 armies to N&L-Labrador, now 7.
+Order executed: Deploy (Benevolent deploys 7 armies to Quebec-South) | Effect: INVALID, Quebec-South does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 6 armies to N&L-Newfoundland) | Effect: Deployed 6 armies to N&L-Newfoundland, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to British_Columbia-South) | Effect: Deployed 6 armies to British_Columbia-South, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to New_Brunswick) | Effect: INVALID, New_Brunswick does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 14 armies from NU-Northern_Islands to Nunavut-Continental) | Effect: INVALID, NU-Northern_Islands does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NU-Baffin_Island) | Effect: INVALID, NU-Northern_Islands does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NU-Victoria_Island-East) | Effect: INVALID, NU-Northern_Islands does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 13 armies from NU-Northern_Islands to NT-Northern_Islands) | Effect: INVALID, NU-Northern_Islands does not belong to Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 2 armies to N&L-Newfoundland)
+Order added to list: Deploy (Benevolent deploys 1 armies to British_Columbia-South)
+Order added to list: Deploy (Aggressive deploys 3 armies to NU-Ellesmere_Island)
+Order added to list: Advance (Aggressive advances 2 armies from NU-Ellesmere_Island to NU-Northern_Islands)
+Order added to list: Advance (Aggressive advances 1 armies from NU-Ellesmere_Island to NU-Baffin_Island)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 2 armies to N&L-Newfoundland) | Effect: INVALID, N&L-Newfoundland does not belong to Benevolent.
+Order executed: Deploy (Aggressive deploys 3 armies to NU-Ellesmere_Island) | Effect: INVALID, NU-Ellesmere_Island does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 1 armies to British_Columbia-South) | Effect: INVALID, British_Columbia-South does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 2 armies from NU-Ellesmere_Island to NU-Northern_Islands) | Effect: INVALID, NU-Ellesmere_Island does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from NU-Ellesmere_Island to NU-Baffin_Island) | Effect: INVALID, NU-Ellesmere_Island does not belong to Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 3 armies to N&L-Labrador)
+Order added to list: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island)
+Order added to list: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 3 armies to N&L-Labrador) | Effect: INVALID, N&L-Labrador does not belong to Benevolent.
+Order executed: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island) | Effect: INVALID, BC-Vancouver_Island does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South) | Effect: INVALID, BC-Vancouver_Island does not belong to Aggressive.
+Game engine new state: win
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 14 armies to Northwest_Territories-Continental)
+Order added to list: Deploy (Benevolent deploys 13 armies to Yukon_Territory)
+Order added to list: Deploy (Benevolent deploys 13 armies to Saskatchewan-South)
+Order added to list: Deploy (Benevolent deploys 13 armies to NU-Victoria_Island-East)
+Order added to list: Deploy (Aggressive deploys 53 armies to BC-Vancouver_Island)
+Order added to list: Advance (Aggressive advances 53 armies from BC-Vancouver_Island to British_Columbia-South)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 14 armies to Northwest_Territories-Continental) | Effect: Deployed 14 armies to Northwest_Territories-Continental, now 14.
+Order executed: Deploy (Aggressive deploys 53 armies to BC-Vancouver_Island) | Effect: Deployed 53 armies to BC-Vancouver_Island, now 53.
+Order executed: Deploy (Benevolent deploys 13 armies to Yukon_Territory) | Effect: Deployed 13 armies to Yukon_Territory, now 13.
+Order executed: Deploy (Benevolent deploys 13 armies to Saskatchewan-South) | Effect: Deployed 13 armies to Saskatchewan-South, now 13.
+Order executed: Deploy (Benevolent deploys 13 armies to NU-Victoria_Island-East) | Effect: Deployed 13 armies to NU-Victoria_Island-East, now 13.
+Order executed: Advance (Aggressive advances 53 armies from BC-Vancouver_Island to British_Columbia-South) | Effect: Attacked British_Columbia-South from BC-Vancouver_Island with 53 vs 0. Aggressive conquered it from Neutral, 53 armies occupy it. Aggressive receives a card.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Neutral deploys 56 armies to British_Columbia-North)
+Order added to list: Advance (Neutral advances 14 armies from British_Columbia-North to Alberta-North)
+Order added to list: Advance (Neutral advances 14 armies from British_Columbia-North to Yukon_Territory)
+Order added to list: Advance (Neutral advances 14 armies from British_Columbia-North to Northwest_Territories-Continental)
+Order added to list: Advance (Neutral advances 14 armies from British_Columbia-North to British_Columbia-South)
+Order added to list: Bomb (Neutral bombs British_Columbia-South)
+Order added to list: Deploy (Benevolent deploys 3 armies to Yukon_Territory)
+Order added to list: Deploy (Aggressive deploys 3 armies to British_Columbia-South)
+Order added to list: Advance (Aggressive advances 56 armies from British_Columbia-South to British_Columbia-North)
+Game engine new state: execute orders
+Order executed: Deploy (Neutral deploys 56 armies to British_Columbia-North) | Effect: Deployed 56 armies to British_Columbia-North, now 56.
+Order executed: Deploy (Benevolent deploys 3 armies to Yukon_Territory) | Effect: Deployed 3 armies to Yukon_Territory, now 16.
+Order executed: Deploy (Aggressive deploys 3 armies to British_Columbia-South) | Effect: Deployed 3 armies to British_Columbia-South, now 56.
+Order executed: Advance (Neutral advances 14 armies from British_Columbia-North to Alberta-North) | Effect: Attacked Alberta-North from British_Columbia-North with 14 vs 0. Neutral conquered it from Aggressive, 14 armies occupy it. Neutral receives a card.
+Order executed: Advance (Aggressive advances 56 armies from British_Columbia-South to British_Columbia-North) | Effect: Attacked British_Columbia-North from British_Columbia-South with 56 vs 42. Attack failed, 5 defenders left, 26 attackers return.
+Order executed: Advance (Neutral advances 14 armies from British_Columbia-North to Yukon_Territory) | Effect: Attacked Yukon_Territory from British_Columbia-North with 5 vs 16. Attack failed, 13 defenders left, 0 attackers return.
+Order executed: Advance (Neutral advances 14 armies from British_Columbia-North to Northwest_Territories-Continental) | Effect: INVALID, British_Columbia-North has no armies left to move.
+Order executed: Advance (Neutral advances 14 armies from British_Columbia-North to British_Columbia-South) | Effect: INVALID, British_Columbia-North has no armies left to move.
+Order executed: Bomb (Neutral bombs British_Columbia-South) | Effect: Bombed British_Columbia-South, armies went from 26 to 13.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 3 armies to British_Columbia-South)
+Order added to list: Advance (Aggressive advances 8 armies from British_Columbia-South to Alberta-South)
+Order added to list: Advance (Aggressive advances 8 armies from British_Columbia-South to British_Columbia-North)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 3 armies to British_Columbia-South) | Effect: Deployed 3 armies to British_Columbia-South, now 16.
+Order executed: Advance (Aggressive advances 8 armies from British_Columbia-South to Alberta-South) | Effect: Attacked Alberta-South from British_Columbia-South with 8 vs 0. Aggressive conquered it from Cheater, 8 armies occupy it. Aggressive receives a card.
+Order executed: Advance (Aggressive advances 8 armies from British_Columbia-South to British_Columbia-North) | Effect: Attacked British_Columbia-North from British_Columbia-South with 8 vs 0. Aggressive conquered it from Cheater, 8 armies occupy it. No card, Aggressive already got one this turn.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island)
+Order added to list: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island) | Effect: Deployed 3 armies to BC-Vancouver_Island, now 3.
+Order executed: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South) | Effect: Moved 3 armies from BC-Vancouver_Island to British_Columbia-South.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island)
+Order added to list: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 3 armies to BC-Vancouver_Island) | Effect: Deployed 3 armies to BC-Vancouver_Island, now 3.
+Order executed: Advance (Aggressive advances 3 armies from BC-Vancouver_Island to British_Columbia-South) | Effect: Attacked British_Columbia-South from BC-Vancouver_Island with 3 vs 3. Attack failed, 2 defenders left, 0 attackers return.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Game engine new state: execute orders
+Game engine new state: win
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 53 armies to Manitoba-South)
+Order added to list: Advance (Aggressive advances 27 armies from Manitoba-South to Ontario-West)
+Order added to list: Advance (Aggressive advances 26 armies from Manitoba-South to Manitoba-North)
+Order added to list: Deploy (Benevolent deploys 18 armies to Alberta-North)
+Order added to list: Deploy (Benevolent deploys 18 armies to Ontario-West)
+Order added to list: Deploy (Benevolent deploys 17 armies to Saskatchewan-North)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 53 armies to Manitoba-South) | Effect: Deployed 53 armies to Manitoba-South, now 53.
+Order executed: Deploy (Benevolent deploys 18 armies to Alberta-North) | Effect: Deployed 18 armies to Alberta-North, now 18.
+Order executed: Deploy (Benevolent deploys 18 armies to Ontario-West) | Effect: Deployed 18 armies to Ontario-West, now 18.
+Order executed: Deploy (Benevolent deploys 17 armies to Saskatchewan-North) | Effect: Deployed 17 armies to Saskatchewan-North, now 17.
+Order executed: Advance (Aggressive advances 27 armies from Manitoba-South to Ontario-West) | Effect: Attacked Ontario-West from Manitoba-South with 27 vs 18. Aggressive conquered it from Benevolent, 12 armies occupy it. Aggressive receives a card.
+Order executed: Advance (Aggressive advances 26 armies from Manitoba-South to Manitoba-North) | Effect: Attacked Manitoba-North from Manitoba-South with 26 vs 0. Aggressive conquered it from Neutral, 26 armies occupy it. No card, Aggressive already got one this turn.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Neutral deploys 56 armies to Alberta-South)
+Order added to list: Advance (Neutral advances 19 armies from Alberta-South to Saskatchewan-South)
+Order added to list: Advance (Neutral advances 19 armies from Alberta-South to British_Columbia-South)
+Order added to list: Advance (Neutral advances 18 armies from Alberta-South to Alberta-North)
+Order added to list: Bomb (Neutral bombs Alberta-North)
+Order added to list: Deploy (Aggressive deploys 3 armies to Ontario-West)
+Order added to list: Advance (Aggressive advances 8 armies from Ontario-West to Ontario-South)
+Order added to list: Advance (Aggressive advances 7 armies from Ontario-West to Ontario-North)
+Game engine new state: execute orders
+Order executed: Deploy (Neutral deploys 56 armies to Alberta-South) | Effect: Deployed 56 armies to Alberta-South, now 56.
+Order executed: Deploy (Aggressive deploys 3 armies to Ontario-West) | Effect: Deployed 3 armies to Ontario-West, now 15.
+Order executed: Advance (Neutral advances 19 armies from Alberta-South to Saskatchewan-South) | Effect: Attacked Saskatchewan-South from Alberta-South with 19 vs 0. Neutral conquered it from Aggressive, 19 armies occupy it. Neutral receives a card.
+Order executed: Advance (Aggressive advances 8 armies from Ontario-West to Ontario-South) | Effect: Attacked Ontario-South from Ontario-West with 8 vs 0. Aggressive conquered it from Cheater, 8 armies occupy it. Aggressive receives a card.
+Order executed: Advance (Neutral advances 19 armies from Alberta-South to British_Columbia-South) | Effect: Attacked British_Columbia-South from Alberta-South with 19 vs 0. Neutral conquered it from Cheater, 19 armies occupy it. No card, Neutral already got one this turn.
+Order executed: Advance (Aggressive advances 7 armies from Ontario-West to Ontario-North) | Effect: Attacked Ontario-North from Ontario-West with 7 vs 0. Aggressive conquered it from Cheater, 7 armies occupy it. No card, Aggressive already got one this turn.
+Order executed: Advance (Neutral advances 18 armies from Alberta-South to Alberta-North) | Effect: Attacked Alberta-North from Alberta-South with 18 vs 18. Attack failed, 5 defenders left, 4 attackers return.
+Order executed: Bomb (Neutral bombs Alberta-North) | Effect: Bombed Alberta-North, armies went from 5 to 2.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Neutral deploys 3 armies to BC-Vancouver_Island)
+Order added to list: Advance (Neutral advances 3 armies from BC-Vancouver_Island to British_Columbia-South)
+Order added to list: Bomb (Neutral bombs British_Columbia-South)
+Order added to list: Deploy (Aggressive deploys 3 armies to Ontario-West)
+Order added to list: Advance (Aggressive advances 1 armies from Ontario-West to Manitoba-South)
+Order added to list: Advance (Aggressive advances 1 armies from Ontario-West to Ontario-North)
+Order added to list: Advance (Aggressive advances 1 armies from Ontario-West to Ontario-South)
+Game engine new state: execute orders
+Order executed: Deploy (Neutral deploys 3 armies to BC-Vancouver_Island) | Effect: Deployed 3 armies to BC-Vancouver_Island, now 3.
+Order executed: Deploy (Aggressive deploys 3 armies to Ontario-West) | Effect: Deployed 3 armies to Ontario-West, now 3.
+Order executed: Advance (Neutral advances 3 armies from BC-Vancouver_Island to British_Columbia-South) | Effect: Attacked British_Columbia-South from BC-Vancouver_Island with 3 vs 19. Attack failed, 17 defenders left, 0 attackers return.
+Order executed: Advance (Aggressive advances 1 armies from Ontario-West to Manitoba-South) | Effect: Attacked Manitoba-South from Ontario-West with 1 vs 0. Aggressive conquered it from Cheater, 1 armies occupy it. Aggressive receives a card.
+Order executed: Bomb (Neutral bombs British_Columbia-South) | Effect: Bombed British_Columbia-South, armies went from 17 to 8.
+Order executed: Advance (Aggressive advances 1 armies from Ontario-West to Ontario-North) | Effect: Attacked Ontario-North from Ontario-West with 1 vs 7. Attack failed, 7 defenders left, 0 attackers return.
+Order executed: Advance (Aggressive advances 1 armies from Ontario-West to Ontario-South) | Effect: Attacked Ontario-South from Ontario-West with 1 vs 8. Attack failed, 7 defenders left, 0 attackers return.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Game engine new state: execute orders
+Game engine new state: win
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 70 armies to sp8)
+Order added to list: Advance (Aggressive advances 18 armies from sp8 to sp11)
+Order added to list: Advance (Aggressive advances 18 armies from sp8 to sp7)
+Order added to list: Advance (Aggressive advances 17 armies from sp8 to sp9)
+Order added to list: Advance (Aggressive advances 17 armies from sp8 to sp5)
+Order added to list: Deploy (Benevolent deploys 2 armies to ni5)
+Order added to list: Deploy (Benevolent deploys 2 armies to s2)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah15)
+Order added to list: Deploy (Benevolent deploys 2 armies to sp5)
+Order added to list: Deploy (Benevolent deploys 2 armies to e1)
+Order added to list: Deploy (Benevolent deploys 2 armies to ni3)
+Order added to list: Deploy (Benevolent deploys 2 armies to t2)
+Order added to list: Deploy (Benevolent deploys 2 armies to t1)
+Order added to list: Deploy (Benevolent deploys 2 armies to na6)
+Order added to list: Deploy (Benevolent deploys 2 armies to b11)
+Order added to list: Deploy (Benevolent deploys 2 armies to j8)
+Order added to list: Deploy (Benevolent deploys 2 armies to r4)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah13)
+Order added to list: Deploy (Benevolent deploys 2 armies to ni2)
+Order added to list: Deploy (Benevolent deploys 2 armies to si5)
+Order added to list: Deploy (Benevolent deploys 2 armies to r6)
+Order added to list: Deploy (Benevolent deploys 2 armies to e2)
+Order added to list: Deploy (Benevolent deploys 2 armies to sp14)
+Order added to list: Deploy (Benevolent deploys 2 armies to r10)
+Order added to list: Deploy (Benevolent deploys 2 armies to por4)
+Order added to list: Deploy (Benevolent deploys 1 armies to bl3)
+Order added to list: Deploy (Benevolent deploys 1 armies to r11)
+Order added to list: Deploy (Benevolent deploys 1 armies to s3)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol9)
+Order added to list: Deploy (Benevolent deploys 1 armies to t7)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol2)
+Order added to list: Deploy (Benevolent deploys 1 armies to b5)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol6)
+Order added to list: Deploy (Benevolent deploys 1 armies to f6)
+Order added to list: Deploy (Benevolent deploys 1 armies to ni6)
+Order added to list: Deploy (Benevolent deploys 1 armies to s4)
+Order added to list: Deploy (Benevolent deploys 1 armies to gm6)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah9)
+Order added to list: Deploy (Benevolent deploys 1 armies to gc7)
+Order added to list: Deploy (Benevolent deploys 1 armies to e5)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah11)
+Order added to list: Deploy (Benevolent deploys 1 armies to s7)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol7)
+Order added to list: Deploy (Benevolent deploys 1 armies to r7)
+Order added to list: Deploy (Benevolent deploys 1 armies to gm1)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah3)
+Order added to list: Deploy (Benevolent deploys 1 armies to gm2)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah1)
+Order added to list: Deploy (Benevolent deploys 1 armies to b1)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol4)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 70 armies to sp8) | Effect: INVALID, sp8 does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 2 armies to ni5) | Effect: INVALID, ni5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to s2) | Effect: Deployed 2 armies to s2, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to ah15) | Effect: INVALID, ah15 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to sp5) | Effect: INVALID, sp5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to e1) | Effect: Deployed 2 armies to e1, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to ni3) | Effect: Deployed 2 armies to ni3, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to t2) | Effect: INVALID, t2 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to t1) | Effect: Deployed 2 armies to t1, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to na6) | Effect: INVALID, na6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to b11) | Effect: Deployed 2 armies to b11, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to j8) | Effect: Deployed 2 armies to j8, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to r4) | Effect: INVALID, r4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to ah13) | Effect: INVALID, ah13 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to ni2) | Effect: INVALID, ni2 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to si5) | Effect: INVALID, si5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to r6) | Effect: INVALID, r6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to e2) | Effect: Deployed 2 armies to e2, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to sp14) | Effect: INVALID, sp14 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to r10) | Effect: INVALID, r10 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to por4) | Effect: INVALID, por4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to bl3) | Effect: INVALID, bl3 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r11) | Effect: INVALID, r11 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to s3) | Effect: Deployed 1 armies to s3, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to pol9) | Effect: INVALID, pol9 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to t7) | Effect: INVALID, t7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol2) | Effect: INVALID, pol2 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to b5) | Effect: INVALID, b5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol6) | Effect: INVALID, pol6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to f6) | Effect: INVALID, f6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ni6) | Effect: Deployed 1 armies to ni6, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to s4) | Effect: INVALID, s4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to gm6) | Effect: INVALID, gm6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah9) | Effect: INVALID, ah9 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to gc7) | Effect: Deployed 1 armies to gc7, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to e5) | Effect: Deployed 1 armies to e5, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to ah11) | Effect: INVALID, ah11 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to s7) | Effect: INVALID, s7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol7) | Effect: INVALID, pol7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r7) | Effect: Deployed 1 armies to r7, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to gm1) | Effect: INVALID, gm1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah3) | Effect: INVALID, ah3 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to gm2) | Effect: INVALID, gm2 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah1) | Effect: INVALID, ah1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to b1) | Effect: INVALID, b1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol4) | Effect: INVALID, pol4 does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 18 armies from sp8 to sp11) | Effect: INVALID, sp8 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 18 armies from sp8 to sp7) | Effect: INVALID, sp8 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 17 armies from sp8 to sp9) | Effect: INVALID, sp8 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 17 armies from sp8 to sp5) | Effect: INVALID, sp8 does not belong to Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 4 armies to por3)
+Order added to list: Advance (Aggressive advances 2 armies from por3 to por4)
+Order added to list: Advance (Aggressive advances 2 armies from por3 to por2)
+Order added to list: Deploy (Benevolent deploys 1 armies to e5)
+Order added to list: Deploy (Benevolent deploys 1 armies to ni6)
+Order added to list: Deploy (Benevolent deploys 1 armies to gc7)
+Order added to list: Deploy (Benevolent deploys 1 armies to r7)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 4 armies to por3) | Effect: INVALID, por3 does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 1 armies to e5) | Effect: INVALID, e5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ni6) | Effect: INVALID, ni6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to gc7) | Effect: INVALID, gc7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r7) | Effect: INVALID, r7 does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 2 armies from por3 to por4) | Effect: INVALID, por3 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 2 armies from por3 to por2) | Effect: INVALID, por3 does not belong to Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 3 armies to e6)
+Order added to list: Advance (Aggressive advances 1 armies from e6 to e7)
+Order added to list: Advance (Aggressive advances 1 armies from e6 to e5)
+Order added to list: Advance (Aggressive advances 1 armies from e6 to j8)
+Order added to list: Deploy (Benevolent deploys 3 armies to j8)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 3 armies to e6) | Effect: INVALID, e6 does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 3 armies to j8) | Effect: INVALID, j8 does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 1 armies from e6 to e7) | Effect: INVALID, e6 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from e6 to e5) | Effect: INVALID, e6 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from e6 to j8) | Effect: INVALID, e6 does not belong to Aggressive.
+Game engine new state: win
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 65 armies to s2)
+Order added to list: Advance (Aggressive advances 22 armies from s2 to b3)
+Order added to list: Advance (Aggressive advances 22 armies from s2 to s1)
+Order added to list: Advance (Aggressive advances 21 armies from s2 to s3)
+Order added to list: Deploy (Benevolent deploys 6 armies to sp5)
+Order added to list: Deploy (Benevolent deploys 6 armies to f14)
+Order added to list: Deploy (Benevolent deploys 6 armies to gc2)
+Order added to list: Deploy (Benevolent deploys 6 armies to gc6)
+Order added to list: Deploy (Benevolent deploys 6 armies to s3)
+Order added to list: Deploy (Benevolent deploys 6 armies to t9)
+Order added to list: Deploy (Benevolent deploys 6 armies to s4)
+Order added to list: Deploy (Benevolent deploys 6 armies to t8)
+Order added to list: Deploy (Benevolent deploys 6 armies to sp10)
+Order added to list: Deploy (Benevolent deploys 6 armies to s6)
+Order added to list: Deploy (Benevolent deploys 5 armies to gm4)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 65 armies to s2) | Effect: Deployed 65 armies to s2, now 65.
+Order executed: Deploy (Benevolent deploys 6 armies to sp5) | Effect: Deployed 6 armies to sp5, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to f14) | Effect: Deployed 6 armies to f14, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to gc2) | Effect: Deployed 6 armies to gc2, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to gc6) | Effect: Deployed 6 armies to gc6, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to s3) | Effect: Deployed 6 armies to s3, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to t9) | Effect: Deployed 6 armies to t9, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to s4) | Effect: Deployed 6 armies to s4, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to t8) | Effect: Deployed 6 armies to t8, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to sp10) | Effect: Deployed 6 armies to sp10, now 6.
+Order executed: Deploy (Benevolent deploys 6 armies to s6) | Effect: Deployed 6 armies to s6, now 6.
+Order executed: Deploy (Benevolent deploys 5 armies to gm4) | Effect: Deployed 5 armies to gm4, now 5.
+Order executed: Advance (Aggressive advances 22 armies from s2 to b3) | Effect: Attacked b3 from s2 with 22 vs 0. Aggressive conquered it from Cheater, 22 armies occupy it. Aggressive receives a card.
+Order executed: Advance (Aggressive advances 22 armies from s2 to s1) | Effect: Attacked s1 from s2 with 22 vs 0. Aggressive conquered it from Cheater, 22 armies occupy it. No card, Aggressive already got one this turn.
+Order executed: Advance (Aggressive advances 21 armies from s2 to s3) | Effect: Attacked s3 from s2 with 21 vs 6. Aggressive conquered it from Benevolent, 17 armies occupy it. No card, Aggressive already got one this turn.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 4 armies to s3)
+Order added to list: Advance (Aggressive advances 11 armies from s3 to s4)
+Order added to list: Advance (Aggressive advances 10 armies from s3 to s6)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 4 armies to s3) | Effect: Deployed 4 armies to s3, now 21.
+Order executed: Advance (Aggressive advances 11 armies from s3 to s4) | Effect: Attacked s4 from s3 with 11 vs 6. Aggressive conquered it from Cheater, 7 armies occupy it. Aggressive receives a card.
+Order executed: Advance (Aggressive advances 10 armies from s3 to s6) | Effect: Attacked s6 from s3 with 10 vs 6. Attack failed, 2 defenders left, 6 attackers return.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Game engine new state: execute orders
+Game engine new state: win
+Game engine new state: start
+Game engine new state: map loaded
+Game engine new state: map validated
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: players added
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 2 armies to pol4)
+Order added to list: Deploy (Benevolent deploys 2 armies to f14)
+Order added to list: Deploy (Benevolent deploys 2 armies to gm8)
+Order added to list: Deploy (Benevolent deploys 2 armies to gm5)
+Order added to list: Deploy (Benevolent deploys 2 armies to r3)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah15)
+Order added to list: Deploy (Benevolent deploys 2 armies to b12)
+Order added to list: Deploy (Benevolent deploys 2 armies to sp13)
+Order added to list: Deploy (Benevolent deploys 2 armies to gm7)
+Order added to list: Deploy (Benevolent deploys 2 armies to sp5)
+Order added to list: Deploy (Benevolent deploys 2 armies to r14)
+Order added to list: Deploy (Benevolent deploys 2 armies to na8)
+Order added to list: Deploy (Benevolent deploys 2 armies to sp3)
+Order added to list: Deploy (Benevolent deploys 2 armies to e1)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah8)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah10)
+Order added to list: Deploy (Benevolent deploys 2 armies to ah13)
+Order added to list: Deploy (Benevolent deploys 2 armies to si6)
+Order added to list: Deploy (Benevolent deploys 2 armies to pol8)
+Order added to list: Deploy (Benevolent deploys 2 armies to r6)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah9)
+Order added to list: Deploy (Benevolent deploys 1 armies to f13)
+Order added to list: Deploy (Benevolent deploys 1 armies to e9)
+Order added to list: Deploy (Benevolent deploys 1 armies to r18)
+Order added to list: Deploy (Benevolent deploys 1 armies to sp1)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol1)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah12)
+Order added to list: Deploy (Benevolent deploys 1 armies to r13)
+Order added to list: Deploy (Benevolent deploys 1 armies to por4)
+Order added to list: Deploy (Benevolent deploys 1 armies to b4)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah16)
+Order added to list: Deploy (Benevolent deploys 1 armies to gg4)
+Order added to list: Deploy (Benevolent deploys 1 armies to ni1)
+Order added to list: Deploy (Benevolent deploys 1 armies to ah14)
+Order added to list: Deploy (Benevolent deploys 1 armies to f2)
+Order added to list: Deploy (Benevolent deploys 1 armies to na1)
+Order added to list: Deploy (Benevolent deploys 1 armies to f10)
+Order added to list: Deploy (Benevolent deploys 1 armies to gm3)
+Order added to list: Deploy (Benevolent deploys 1 armies to f7)
+Order added to list: Deploy (Benevolent deploys 1 armies to gg3)
+Order added to list: Deploy (Benevolent deploys 1 armies to sp9)
+Order added to list: Deploy (Benevolent deploys 1 armies to t12)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol10)
+Order added to list: Deploy (Benevolent deploys 1 armies to r8)
+Order added to list: Deploy (Benevolent deploys 1 armies to pol2)
+Order added to list: Negotiate (Benevolent negotiates with Aggressive)
+Order added to list: Deploy (Aggressive deploys 65 armies to s5)
+Order added to list: Advance (Aggressive advances 33 armies from s5 to s4)
+Order added to list: Advance (Aggressive advances 32 armies from s5 to r18)
+Order added to list: Bomb (Aggressive bombs gc4)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 2 armies to pol4) | Effect: Deployed 2 armies to pol4, now 2.
+Order executed: Deploy (Aggressive deploys 65 armies to s5) | Effect: INVALID, s5 does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 2 armies to f14) | Effect: INVALID, f14 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to gm8) | Effect: INVALID, gm8 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to gm5) | Effect: INVALID, gm5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to r3) | Effect: INVALID, r3 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to ah15) | Effect: INVALID, ah15 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to b12) | Effect: INVALID, b12 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to sp13) | Effect: INVALID, sp13 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to gm7) | Effect: INVALID, gm7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to sp5) | Effect: INVALID, sp5 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to r14) | Effect: INVALID, r14 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to na8) | Effect: INVALID, na8 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to sp3) | Effect: INVALID, sp3 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to e1) | Effect: Deployed 2 armies to e1, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to ah8) | Effect: INVALID, ah8 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to ah10) | Effect: INVALID, ah10 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to ah13) | Effect: Deployed 2 armies to ah13, now 2.
+Order executed: Deploy (Benevolent deploys 2 armies to si6) | Effect: INVALID, si6 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to pol8) | Effect: INVALID, pol8 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 2 armies to r6) | Effect: Deployed 2 armies to r6, now 2.
+Order executed: Deploy (Benevolent deploys 1 armies to ah9) | Effect: INVALID, ah9 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to f13) | Effect: INVALID, f13 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to e9) | Effect: INVALID, e9 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r18) | Effect: Deployed 1 armies to r18, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to sp1) | Effect: INVALID, sp1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol1) | Effect: INVALID, pol1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah12) | Effect: INVALID, ah12 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r13) | Effect: INVALID, r13 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to por4) | Effect: INVALID, por4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to b4) | Effect: INVALID, b4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah16) | Effect: Deployed 1 armies to ah16, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to gg4) | Effect: INVALID, gg4 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ni1) | Effect: INVALID, ni1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to ah14) | Effect: INVALID, ah14 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to f2) | Effect: INVALID, f2 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to na1) | Effect: INVALID, na1 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to f10) | Effect: Deployed 1 armies to f10, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to gm3) | Effect: Deployed 1 armies to gm3, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to f7) | Effect: INVALID, f7 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to gg3) | Effect: INVALID, gg3 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to sp9) | Effect: INVALID, sp9 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to t12) | Effect: INVALID, t12 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to pol10) | Effect: INVALID, pol10 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to r8) | Effect: Deployed 1 armies to r8, now 1.
+Order executed: Deploy (Benevolent deploys 1 armies to pol2) | Effect: Deployed 1 armies to pol2, now 1.
+Order executed: Negotiate (Benevolent negotiates with Aggressive) | Effect: Benevolent and Aggressive cannot attack each other for the rest of the turn.
+Order executed: Advance (Aggressive advances 33 armies from s5 to s4) | Effect: INVALID, s5 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 32 armies from s5 to r18) | Effect: INVALID, s5 does not belong to Aggressive.
+Order executed: Bomb (Aggressive bombs gc4) | Effect: INVALID, gc4 is not adjacent to any territory of Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Benevolent deploys 1 armies to ah16)
+Order added to list: Deploy (Benevolent deploys 1 armies to r18)
+Order added to list: Deploy (Benevolent deploys 1 armies to f10)
+Order added to list: Deploy (Aggressive deploys 3 armies to t11)
+Order added to list: Advance (Aggressive advances 1 armies from t11 to t6)
+Order added to list: Advance (Aggressive advances 1 armies from t11 to gg3)
+Order added to list: Advance (Aggressive advances 1 armies from t11 to t12)
+Game engine new state: execute orders
+Order executed: Deploy (Benevolent deploys 1 armies to ah16) | Effect: INVALID, ah16 does not belong to Benevolent.
+Order executed: Deploy (Aggressive deploys 3 armies to t11) | Effect: INVALID, t11 does not belong to Aggressive.
+Order executed: Deploy (Benevolent deploys 1 armies to r18) | Effect: INVALID, r18 does not belong to Benevolent.
+Order executed: Deploy (Benevolent deploys 1 armies to f10) | Effect: INVALID, f10 does not belong to Benevolent.
+Order executed: Advance (Aggressive advances 1 armies from t11 to t6) | Effect: INVALID, t11 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from t11 to gg3) | Effect: INVALID, t11 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from t11 to t12) | Effect: INVALID, t11 does not belong to Aggressive.
+Game engine new state: assign reinforcement
+Game engine new state: issue orders
+Order added to list: Deploy (Aggressive deploys 3 armies to na10)
+Order added to list: Advance (Aggressive advances 2 armies from na10 to na9)
+Order added to list: Advance (Aggressive advances 1 armies from na10 to e1)
+Game engine new state: execute orders
+Order executed: Deploy (Aggressive deploys 3 armies to na10) | Effect: INVALID, na10 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 2 armies from na10 to na9) | Effect: INVALID, na10 does not belong to Aggressive.
+Order executed: Advance (Aggressive advances 1 armies from na10 to e1) | Effect: INVALID, na10 does not belong to Aggressive.
+Game engine new state: win
+Game engine new state: start
+Game engine new state: win
+
+Tournament mode:
+M: maps/canada.map maps/bigeurope.map 
+P: Aggressive Benevolent Neutral Cheater 
+G: 3
+D: 10
+
+Results:
+Map                           Game 1              Game 2              Game 3              
+maps/canada.map               Cheater             Cheater             Cheater             
+maps/bigeurope.map            Cheater             Cheater             Cheater             
+
+Command: "tournament -M maps/canada.map maps/bigeurope.map -P Aggressive Benevolent Neutral Cheater -G 3 -D 10" | Effect: Command executed successfully.
