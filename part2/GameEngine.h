@@ -58,6 +58,13 @@ public:
     bool checkWinCondition();
     void checkDefeatedPlayer();
     void endingPhase(CommandProcessor* processor);
+    void runTournament(
+    const std::vector<std::string>& maps,
+    const std::vector<std::string>& strategies,
+    int numberOfGames,
+    int maxTurns
+    );
+    std::string mainGameLoop(int maxTurns);
 
     Map* getMap() const;
     std::vector<Player*>* getPlayers() const;
@@ -73,6 +80,9 @@ private:
     Deck* deck;
     MapLoader* mapLoader;
     std::vector<int>* reinforcementPools;
+    void resetGame();
+    bool assignStrategy(Player* player, const std::string& strategy);
+    std::string* tournamentReport;
 };
 
 #endif
